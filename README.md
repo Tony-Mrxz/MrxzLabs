@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mrxz Labs
+
+> We handle the build. You handle the vision.
+
+The official website of **Mrxz Labs** — an adaptive digital creative engineering studio. High-performance marketing site with cinematic WebGL visuals, a client showcase portfolio, and per-project case-study pages.
+
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)
+![React](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react)
+![WebGL](https://img.shields.io/badge/WebGL-ogl-99cc33?style=flat-square)
+
+## Features
+
+- **Cinematic hero** — animated WebGL grain gradient background (custom `Grainient` shader component built with [ogl](https://github.com/oframe/ogl)), flying brand logo, and staged reveal animations
+- **Trusted-by bar** — client logo grid with grayscale-to-color hover reveals and glassmorphic tooltips
+- **Services & Process** — interactive 6-step "How We Work" timeline with hover-driven progressive fill animations
+- **Our Work portfolio** — client showcase cards linking to dedicated case-study pages
+- **Static client pages** — each project renders its own page at `/our-work/[client]` via `generateStaticParams`
+- **Contact page** — lead form that formats and opens a WhatsApp message
+- **Fully responsive** — dedicated breakpoints for tablet and mobile
+
+## Tech Stack
+
+| Layer     | Choice                          |
+| --------- | ------------------------------- |
+| Framework | Next.js 14 (App Router)         |
+| Language  | TypeScript                       |
+| Styling   | CSS Modules + custom properties |
+| Graphics  | ogl (WebGL)                      |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# clone the repo
+git clone https://github.com/Tony-Mrxz/MrxzLabs.git
+cd MrxzLabs
+
+# install dependencies
+npm install
+
+# start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                |
+| --------------- | -------------------------- |
+| `npm run dev`   | Start the dev server       |
+| `npm run build` | Production build           |
+| `npm start`     | Serve the production build |
+| `npm run lint`  | Run ESLint                 |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── page.tsx              # Landing page (hero, services, process, work, about)
+│   ├── layout.tsx            # Root layout, fonts, metadata
+│   ├── globals.css           # Global styles and design tokens
+│   ├── contact/              # Contact page
+│   └── our-work/[client]/    # Static client showcase pages
+├── components/
+│   ├── Grainient.tsx         # WebGL grain gradient background
+│   └── Grainient.css
+public/
+└── logos/                    # Client brand logos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding a Client
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Drop the logo into `public/logos/`
+2. Add an entry to the `trustedBy` grid and the `Our Work` array in `src/app/page.tsx`
+3. Register the client in `CLIENTS_DATA` and `generateStaticParams` in `src/app/our-work/[client]/page.tsx`
 
-## Deploy on Vercel
+## Clients
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+HyperVerse Studio · VMun · Indian Red Cross Society · Innerhue · Namaha Academy · JK Atelier
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+```bash
+npm run build
+npm start
+```
+
+Or push to Vercel for zero-config deployment.
+
+---
+
+© 2026 Mrxz Labs. All rights reserved.
