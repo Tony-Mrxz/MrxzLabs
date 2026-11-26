@@ -251,6 +251,22 @@ export default function Home() {
               </div>
               <span className={styles.clientTooltip}>Namaha Academy</span>
             </a>
+
+            <a
+              href="https://jkatelier.co.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.clientItem}
+            >
+              <div className={styles.clientLogoWrapper}>
+                <img
+                  src="/logos/jkatelier.png"
+                  alt="JK Atelier"
+                  className={styles.clientLogo}
+                />
+              </div>
+              <span className={styles.clientTooltip}>JK Atelier</span>
+            </a>
           </div>
         </div>
       </main>
@@ -393,7 +409,8 @@ export default function Home() {
               { id: "hyperverse", name: "HyperVerse Studio", subtitle: "Brand System & Web Engineering", logo: "/logos/hyperverse.jpg" },
               { id: "vmun", name: "VMun", subtitle: "Logo & Brochure", logo: "/logos/vmun.jpg" },
               { id: "redcross", name: "Indian Red Cross Society", subtitle: "Logo, Branding & Social Media", logo: "/logos/ircs.png" },
-              { id: "innerhue", name: "Innerhue", subtitle: "Logo Design", logo: "/logos/innerhue.png" }
+              { id: "innerhue", name: "Innerhue", subtitle: "Logo Design", logo: "/logos/innerhue.png" },
+              { id: "jkatelier", name: "JK Atelier", subtitle: "Website Design & Development", logo: "/logos/jkatelier.png" }
             ].map((client) => (
               <a 
                 key={client.id} 
@@ -404,7 +421,7 @@ export default function Home() {
                   <img 
                     src={client.logo} 
                     alt={client.name} 
-                    className={`${styles.workClientLogo} ${client.id === "hyperverse" || client.id === "redcross" ? styles.containedLogo : ""} ${client.id === "hyperverse" ? styles.hyperverseLogo : ""}`} 
+                    className={`${styles.workClientLogo} ${client.id === "hyperverse" || client.id === "redcross" ? styles.containedLogo : ""} ${client.id === "hyperverse" ? styles.hyperverseLogo : ""} ${client.id === "jkatelier" ? styles.containedLogo : ""}`} 
                   />
                 </div>
                 <div className={styles.workCardMeta}>

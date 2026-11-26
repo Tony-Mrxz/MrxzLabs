@@ -62,6 +62,19 @@ const CLIENTS_DATA: Record<string, {
     placeholders: [
       { title: "Logo", subtitle: "Designing a serene, calming, organic brand mark suited for mindful mental health consulting." }
     ]
+  },
+  jkatelier: {
+    id: "jkatelier",
+    name: "JK Atelier",
+    subtitle: "Website Design & Development",
+    description: "Crafted an elegant, editorial digital home for a premium hospitality and lifestyle styling studio.",
+    longDescription: "JK Atelier is a hospitality and lifestyle styling studio whose brand lives on texture, warmth, and quiet luxury. We translated that sensibility into a refined, image-led website with a cinematic layout, a monochromatic champagne-and-charcoal palette, and buttery smooth motion. Built on a modern Next.js stack, the experience loads instantly and presents every project with the same care the studio puts into its interiors.",
+    logo: "/logos/jkatelier.png",
+    placeholders: [
+      { title: "Website", subtitle: "Engineering a cinematic, high-performance editorial website for showcasing styling projects." },
+      { title: "UI Design", subtitle: "Designing a warm, luxury visual language with bespoke typography and layered imagery." },
+      { title: "Content Strategy", subtitle: "Structuring project storytelling across hospitality, lifestyle, and visual identity work." }
+    ]
   }
 };
 
@@ -76,7 +89,8 @@ export function generateStaticParams() {
     { client: "hyperverse" },
     { client: "vmun" },
     { client: "redcross" },
-    { client: "innerhue" }
+    { client: "innerhue" },
+    { client: "jkatelier" }
   ];
 }
 
@@ -88,7 +102,7 @@ export default function ClientShowcasePage({ params }: ClientPageProps) {
     notFound();
   }
 
-  // Get the other 3 clients for the bottom navigation
+  // Get the other clients for the bottom navigation
   const otherClients = Object.values(CLIENTS_DATA).filter(
     (c) => c.id !== clientData.id
   );
@@ -130,7 +144,7 @@ export default function ClientShowcasePage({ params }: ClientPageProps) {
             <img 
               src={clientData.logo} 
               alt={clientData.name} 
-              className={`${styles.heroClientLogoImg} ${clientData.id === "hyperverse" || clientData.id === "redcross" ? styles.containedLogo : ""} ${clientData.id === "hyperverse" ? styles.hyperverseLogo : ""}`} 
+              className={`${styles.heroClientLogoImg} ${clientData.id === "hyperverse" || clientData.id === "redcross" || clientData.id === "jkatelier" ? styles.containedLogo : ""} ${clientData.id === "hyperverse" ? styles.hyperverseLogo : ""}`} 
             />
           </div>
           <div className={styles.heroMeta}>
@@ -188,7 +202,7 @@ export default function ClientShowcasePage({ params }: ClientPageProps) {
                   <img 
                     src={other.logo} 
                     alt={other.name} 
-                    className={`${styles.navCardLogoImg} ${other.id === "hyperverse" || other.id === "redcross" ? styles.containedLogo : ""} ${other.id === "hyperverse" ? styles.hyperverseLogo : ""}`} 
+                    className={`${styles.navCardLogoImg} ${other.id === "hyperverse" || other.id === "redcross" || other.id === "jkatelier" ? styles.containedLogo : ""} ${other.id === "hyperverse" ? styles.hyperverseLogo : ""}`} 
                   />
                 </div>
                 <div className={styles.navCardMeta}>
